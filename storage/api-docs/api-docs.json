@@ -1,0 +1,248 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Example API",
+        "contact": {
+            "name": "Support Team",
+            "email": "support@example.com"
+        },
+        "version": "1.0"
+    },
+    "paths": {
+        "/medical-data": {
+            "put": {
+                "tags": [
+                    "medical-data"
+                ],
+                "summary": "Atualiza um registro existente",
+                "operationId": "updateMedicalData",
+                "requestBody": {
+                    "description": "Atualizar um registro médico",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "id",
+                                    "presure_two",
+                                    "glucose",
+                                    "pain_level"
+                                ],
+                                "properties": {
+                                    "id": {
+                                        "type": "integer",
+                                        "example": "4"
+                                    },
+                                    "presure_one": {
+                                        "type": "integer",
+                                        "example": "13"
+                                    },
+                                    "presure_two": {
+                                        "type": "integer",
+                                        "example": "8"
+                                    },
+                                    "glucose": {
+                                        "type": "integer",
+                                        "example": "79"
+                                    },
+                                    "pain_level": {
+                                        "type": "integer",
+                                        "example": "5"
+                                    },
+                                    "observation": {
+                                        "type": "string",
+                                        "example": "Observação sobre o meu dia"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "400": {
+                        "description": "Id inválido"
+                    },
+                    "404": {
+                        "description": "Registro não encontrado"
+                    },
+                    "405": {
+                        "description": "Erro de validação"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "medical-data"
+                ],
+                "summary": "Criar registro medico",
+                "operationId": "createMedicalData",
+                "requestBody": {
+                    "description": "Criar um registro médico",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "presure_one",
+                                    "presure_two",
+                                    "glucose",
+                                    "pain_level"
+                                ],
+                                "properties": {
+                                    "presure_one": {
+                                        "type": "integer",
+                                        "example": "12"
+                                    },
+                                    "presure_two": {
+                                        "type": "integer",
+                                        "example": "8"
+                                    },
+                                    "glucose": {
+                                        "type": "integer",
+                                        "example": "79"
+                                    },
+                                    "pain_level": {
+                                        "type": "integer",
+                                        "example": "5"
+                                    },
+                                    "observation": {
+                                        "type": "string",
+                                        "example": "Observação sobre o meu dia"
+                                    },
+                                    "user_id": {
+                                        "type": "integer",
+                                        "example": "3"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "default": {
+                        "description": "successful operation"
+                    }
+                }
+            }
+        },
+        "/medical-data/{id}": {
+            "get": {
+                "tags": [
+                    "medical-data"
+                ],
+                "summary": "Ache um registro pelo seu id",
+                "description": "Retorna todos os dados de um registro médico",
+                "operationId": "getMedicalDataById",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Id do registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Sucesso"
+                    },
+                    "400": {
+                        "description": "Id inválido"
+                    },
+                    "404": {
+                        "description": "Registro não encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "medical-data"
+                ],
+                "summary": "Deleta um registro",
+                "operationId": "deleteMedicalData",
+                "parameters": [
+                    {
+                        "name": "Authorization",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Id do registro que deve ser deletado",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "400": {
+                        "description": "Id inválido"
+                    },
+                    "404": {
+                        "description": "Registro não encontrado"
+                    },
+                    "200": {
+                        "description": "Registro deletado"
+                    }
+                },
+                "security": [
+                    {
+                        "petstore_auth": [
+                            "write:pets",
+                            "read:pets"
+                        ]
+                    }
+                ]
+            }
+        },
+        "/medical-data-index": {
+            "get": {
+                "tags": [
+                    "medical-data"
+                ],
+                "summary": "Registros do usuário",
+                "description": "Retorna todos os registros de um usuário",
+                "operationId": "getMedicalDataByUserId",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "query",
+                        "description": "Id do registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Sucesso"
+                    },
+                    "400": {
+                        "description": "Id inválido"
+                    },
+                    "404": {
+                        "description": "Registro não encontrado"
+                    }
+                }
+            }
+        }
+    }
+}
